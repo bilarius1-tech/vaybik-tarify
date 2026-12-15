@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script>
+// Тема: по умолчанию тёмная, выбор запоминается в браузере
+(function(){try{if(localStorage.getItem("vaybik-tarify-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тарифы на разработку сайта — Вайбик</title>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url("fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:block}
+:root{--green:#34c77b;--green-dark:#23955a;--card:#161616;--muted:#9a9a9a;--line:rgba(255,255,255,.09);
+  --bg:#000;--text:#fff;--title:#fff;--item:#f2f2f2;--term:#e6e6e6;--card-border:rgba(255,255,255,.05);--card-shadow:none;--png-bg:#000;
+  --sw-bg:#141414;--sw-border:rgba(255,255,255,.14);--sw-off:#9a9a9a;
+  --chip-bg:rgba(255,255,255,.06);--chip-border:rgba(255,255,255,.10);--off:#7a7a7a;--off-bg:rgba(255,255,255,.05);--foot:#6f6f6f}
+html[data-theme="light"]{--green:#1f9d5c;--card:#fff;--muted:#6b7280;--line:rgba(0,0,0,.08);
+  --bg:#f4f6f5;--text:#111;--title:#111;--item:#1f2328;--term:#1f2328;--card-border:rgba(0,0,0,.06);--card-shadow:0 14px 40px rgba(17,24,39,.08);
+  --png-bg:#f4f6f5;--sw-bg:#fff;--sw-border:rgba(0,0,0,.12);--sw-off:#6b7280;
+  --chip-bg:#f1f4f2;--chip-border:rgba(0,0,0,.07);--off:#8a9099;--off-bg:rgba(0,0,0,.04);--foot:#8a9099}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page-title{text-align:center;font-size:28px;font-weight:700;margin:44px 16px 6px;letter-spacing:-.01em}
+.page-sub{text-align:center;font-size:18px;font-weight:500;color:var(--muted);margin:0 16px 18px}
+/* Переключатель темы */
+.theme{display:flex;justify-content:center;margin:0 16px 36px}
+.theme-sw{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:var(--sw-bg);border:1px solid var(--sw-border)}
+.theme-sw button{border:0;background:transparent;color:var(--sw-off);font:700 15px "Manrope",sans-serif;padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.theme-sw button[aria-pressed="true"]{background:#34c77b;color:#0b0b0b}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:40px 32px;padding:0 20px 40px}
+.col{display:flex;flex-direction:column;align-items:flex-start;width:600px;max-width:100%}
+.col .dl{align-self:center}
+.col .card-wrap{flex:1 1 auto;width:600px;max-width:100%}
+
+/* ===== Карточка тарифа (именно она уходит в PNG) ===== */
+.card{width:600px;max-width:100%;height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:28px;padding:48px 48px 40px;position:relative;overflow:hidden;box-shadow:var(--card-shadow)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--card-border);pointer-events:none}
+.card.best::before{border:2px solid var(--green)}
+.card.best::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#3fd186 0%,#2fb56f 55%,#23955a 100%)}
+.card .name{margin:0;font-size:50px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:var(--title)}
+.card.best .name{color:var(--green)}
+.card .sub{margin:14px 0 0;font-size:21px;line-height:1.35;font-weight:500;color:var(--muted)}
+
+.pages{margin-top:28px;padding:18px 22px 20px;border-radius:20px;border:1px solid rgba(52,199,123,.38);background:rgba(52,199,123,.07)}
+.pages-head{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.3;font-weight:800;color:var(--title)}
+.pages-head .ic{width:24px;height:24px;flex:0 0 24px;color:var(--green)}
+.pages ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.pages li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:12px;background:var(--chip-bg);border:1px solid var(--chip-border);
+  font-size:18px;line-height:1.25;font-weight:600;color:var(--item)}
+.pages li .ic{width:18px;height:18px;flex:0 0 18px;color:var(--green)}
+
+.list{list-style:none;margin:22px 0 0;padding:0}
+.list li{display:flex;align-items:flex-start;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:21px;line-height:1.35;font-weight:500;color:var(--item)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list .ic{flex:0 0 26px;width:26px;height:26px;margin-top:1px;color:var(--green)}
+.list li .note{display:block;margin-top:3px;font-size:18px;line-height:1.35;font-weight:600;color:var(--green)}
+.list li.off{color:var(--off)}
+.list li.off .ic{color:var(--off)}
+.list li.off .txt{text-decoration:line-through;text-decoration-thickness:1.5px}
+.list li.off .tag{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--off-bg);font-size:15px;font-weight:700;color:var(--off);vertical-align:2px;text-decoration:none}
+
+.bottom{margin-top:auto;padding-top:30px}
+.accent-line{height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(52,199,123,0) 0%,var(--green) 50%,rgba(52,199,123,0) 100%)}
+.price{margin:24px 0 0;font-size:80px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--green);text-align:center}
+
+/* Кнопка скачивания — вне карточки */
+.dl{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:14px;border:1px solid rgba(52,199,123,.45);
+  background:transparent;color:var(--green);font:700 17px "Manrope",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.dl:hover{background:var(--green);color:#0b0b0b}
+.dl:disabled{opacity:.6;cursor:progress}
+.dl .ic{width:20px;height:20px}
+.dl-all{margin-top:0;background:var(--green);color:#0b0b0b}
+.dl-all:hover{background:var(--green-dark);color:#fff}
+.all-row{display:flex;justify-content:center;padding:0 20px 28px}
+.foot{text-align:center;font-size:15px;font-weight:600;color:var(--foot);padding:0 16px 40px}
+
+/* Общая картинка 1920×1080 для показа в Zoom — собирается вне экрана */
+.slide{width:1920px;height:1080px;background:var(--png-bg);display:flex;flex-direction:column;padding:40px 56px 26px;overflow:hidden}
+.slide-title{text-align:center;font-size:40px;font-weight:800;letter-spacing:-.01em;color:var(--title);margin:0 0 26px}
+.slide-row{display:flex;justify-content:center;align-items:stretch;gap:30px;flex:1 1 auto;min-height:0}
+.slide-row .card{flex:0 0 600px;height:auto}
+.slide-foot{text-align:center;font-size:17px;font-weight:600;color:var(--foot);margin-top:16px}
+
+@media (max-width:660px){
+  .page-title{font-size:24px;margin:32px 16px 6px}
+  .grid{gap:32px;padding:0 12px 36px}
+}
+</style>
+</head>
+<body>
+<h1 class="page-title">Тарифы на разработку сайта</h1>
+<p class="page-sub">Многостраничный продающий сайт</p>
+<div class="theme"><div class="theme-sw" role="group" aria-label="Тема страницы">
+  <button type="button" data-theme-btn="dark" aria-pressed="true">Тёмная</button>
+  <button type="button" data-theme-btn="light" aria-pressed="false">Светлая</button>
+</div></div>
+<main class="grid" id="grid"></main>
+<div class="all-row"><button class="dl dl-all" type="button" id="dl-all"><span>Скачать все три тарифа одной картинкой (PNG)</span></button></div>
+<footer class="foot">Вайбик</footer>
+
+<!--
+  ============================================================
+  ТЕКСТЫ ТАРИФОВ — правьте только здесь.
+  note — зелёная пометка под пунктом; off: true — пункт «не входит».
+  file — имя скачиваемого PNG (латиницей).
+  ============================================================
+-->
+<script>
+const PAGES = ["Главная", "Школа", "Тренеры", "Полезная информация", "Контакты", "Сборы", "Обучение", "Программы"];
+
+const TARIFFS = [
+  {
+    name: "Старт",
+    items: [
+      "SEO-настройка",
+      { text: "Обучение по SEO", off: true }
+    ],
+    price: "39 900 ₽",
+    file: "ihs-tarif-1-start"
+  },
+  {
+    name: "Оптимальный",
+    items: [
+      { text: "Блог", note: "Отрисовываем индивидуальным дизайном" },
+      "SEO-настройка",
+      "Написание маркетинговых текстов на основе ваших с действующего сайта",
+      "Обучение по SEO-продвижению: алгоритм заполнения блога"
+    ],
+    price: "44 990 ₽",
+    file: "ihs-tarif-2-optimalnyy"
+  },
+  {
+    name: "Максимум",
+    best: true,
+    items: [
+      "Шаблон страницы тренера",
+      { text: "Блог", note: "Отрисовываем индивидуальным дизайном" },
+      "SEO-настройка",
+      "Написание маркетинговых текстов на основе ваших с действующего сайта",
+      "Обучение по SEO-продвижению: алгоритм заполнения блога",
+      "Кастомные продающие блоки: запись на бесплатный разбор от тренера (переход на продающий этап воронки)"
+    ],
+    price: "49 990 ₽",
+    file: "ihs-tarif-3-maksimum"
+  }
+];
+const SUBTITLE = "Многостраничный продающий сайт";
+</script>
+
+<script src="vendor/html-to-image.js"></script>
+<script>
+const ICON = {
+  check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+  cross: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>',
+  pages: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  down: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>'
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function cardHtml(t, i) {
+  const pages = PAGES.map(p => '<li>' + ICON.check + '<span>' + esc(p) + '</span></li>').join("");
+  const items = t.items.map(it => {
+    const o = typeof it === "string" ? { text: it } : it;
+    if (o.off) return '<li class="off">' + ICON.cross + '<span><span class="txt">' + esc(o.text) + '</span><span class="tag">не входит</span></span></li>';
+    return '<li>' + ICON.check + '<span>' + esc(o.text) + (o.note ? '<span class="note">' + esc(o.note) + '</span>' : '') + '</span></li>';
+  }).join("");
+  return '<article class="card' + (t.best ? ' best' : '') + '" id="card-' + (i + 1) + '" data-file="' + esc(t.file) + '">' +
+      '<h2 class="name">' + esc(t.name) + '</h2>' +
+      '<p class="sub">' + esc(SUBTITLE) + '</p>' +
+      '<div class="pages"><div class="pages-head">' + ICON.pages + '<span>Страницы сайта</span></div><ul>' + pages + '</ul></div>' +
+      '<ul class="list">' + items + '</ul>' +
+      '<div class="bottom"><div class="accent-line"></div><div class="price">' + esc(t.price) + '</div></div>' +
+    '</article>';
+}
+
+const grid = document.getElementById("grid");
+TARIFFS.forEach((t, i) => {
+  const col = document.createElement("div");
+  col.className = "col";
+  col.innerHTML = '<div class="card-wrap">' + cardHtml(t, i) + '</div>' +
+    '<button class="dl" type="button" data-target="card-' + (i + 1) + '">' + ICON.down + '<span>Скачать PNG</span></button>';
+  grid.appendChild(col);
+});
+
+// На узких экранах карточка (всегда 600 px) масштабируется целиком
+function fitCards() {
+  document.querySelectorAll(".col").forEach(col => {
+    const wrap = col.querySelector(".card-wrap");
+    const card = col.querySelector(".card");
+    card.style.width = "600px"; card.style.maxWidth = "none";
+    card.style.transform = ""; card.style.transformOrigin = "top left";
+    wrap.style.height = "";
+    const avail = col.clientWidth;
+    const scale = Math.min(1, avail / 600);
+    if (scale < 1) {
+      card.style.transform = "scale(" + scale + ")";
+      wrap.style.height = card.offsetHeight * scale + "px";
+    }
+  });
+}
+window.addEventListener("resize", fitCards);
+document.fonts.ready.then(fitCards);
+fitCards();
+
+// Переключение темы
+function currentTheme() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("vaybik-tarify-theme", t); } catch (e) {}
+  document.querySelectorAll("[data-theme-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+}
+document.querySelectorAll("[data-theme-btn]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeBtn)));
+setTheme(currentTheme());
+
+function pngBg() { return getComputedStyle(document.documentElement).getPropertyValue("--png-bg").trim() || "#000"; }
+function saveUrl(url, name) {
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// Снимок карточки в натуральном размере 600 px, с фоном темы вокруг
+async function renderCard(card, ratio) {
+  await document.fonts.ready;
+  const clone = card.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.style.transform = "none";
+  clone.style.marginBottom = "0";
+  clone.style.width = "600px";
+  clone.style.height = "auto";
+  clone.style.backgroundColor = getComputedStyle(card).backgroundColor;
+  const pad = 24;
+  const holder = document.createElement("div");
+  const bg = pngBg();
+  holder.style.cssText = "position:fixed;left:-10000px;top:0;padding:" + pad + "px;width:" + (600 + pad * 2) + "px;background:" + bg + ";z-index:-1";
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  try {
+    // снимок самой карточки, фон темы и поля добавляем на canvas
+    const cv = await htmlToImage.toCanvas(clone, { pixelRatio: ratio, width: 600, cacheBust: false });
+    const out = document.createElement("canvas");
+    out.width = cv.width + pad * 2 * ratio; out.height = cv.height + pad * 2 * ratio;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(cv, pad * ratio, pad * ratio);
+    return out;
+  } finally {
+    holder.remove();
+  }
+}
+
+async function downloadCard(card, btn) {
+  const label = btn.querySelector("span");
+  btn.disabled = true; label.textContent = "Готовим PNG…";
+  try {
+    const cv = await renderCard(card, 3);
+    saveUrl(cv.toDataURL("image/png"), card.dataset.file + "-" + (currentTheme() === "light" ? "svetlaya" : "temnaya") + ".png");
+  } catch (e) {
+    console.error(e);
+    alert("Не удалось сохранить PNG. Попробуйте ещё раз.");
+  } finally {
+    btn.disabled = false; label.textContent = "Скачать PNG";
+  }
+}
+document.querySelectorAll(".dl[data-target]").forEach(btn => btn.addEventListener("click", () => downloadCard(document.getElementById(btn.dataset.target), btn)));
+
+// Общая картинка 1920×1080 со всеми тремя тарифами
+async function renderSlide() {
+  await document.fonts.ready;
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  slide.innerHTML = '<h2 class="slide-title">Тарифы на разработку сайта</h2><div class="slide-row">' +
+    TARIFFS.map((t, i) => cardHtml(t, i)).join("") + '</div><div class="slide-foot">Вайбик</div>';
+  slide.querySelectorAll(".card").forEach(c => c.removeAttribute("id"));
+  const holder = document.createElement("div");
+  holder.style.cssText = "position:fixed;left:-10000px;top:0;width:1920px;height:1080px;z-index:-1";
+  holder.appendChild(slide);
+  document.body.appendChild(holder);
+  try {
+    // Если карточки выше места на слайде — уменьшаем их целиком
+    const row = slide.querySelector(".slide-row");
+    const cards = Array.from(slide.querySelectorAll(".card"));
+    cards.forEach(c => { c.style.height = "auto"; c.style.alignSelf = "flex-start"; c.style.transform = ""; c.style.marginLeft = ""; c.style.marginRight = ""; });
+    // общая высота — по самой длинной карточке, чтобы цены стояли на одной линии
+    const natH = Math.max.apply(null, cards.map(c => c.offsetHeight));
+    cards.forEach(c => { c.style.height = natH + "px"; });
+    const avail = row.clientHeight;
+    const maxH = Math.max.apply(null, cards.map(c => c.offsetHeight));
+    if (maxH > avail) {
+      const s = avail / maxH;
+      cards.forEach(c => {
+        c.style.alignSelf = "flex-start";
+        c.style.transformOrigin = "top center";
+        c.style.transform = "scale(" + s + ")";
+        c.style.marginLeft = -(600 * (1 - s) / 2) + "px";
+        c.style.marginRight = -(600 * (1 - s) / 2) + "px";
+      });
+    }
+    return await htmlToImage.toCanvas(slide, { pixelRatio: 1, width: 1920, height: 1080, backgroundColor: pngBg(), cacheBust: false });
+  } finally {
+    holder.remove();
+  }
+}
+document.getElementById("dl-all").addEventListener("click", async function () {
+  const btn = this, label = btn.querySelector("span"), old = label.textContent;
+  btn.disabled = true; label.textContent = "Готовим PNG…";
+  try {
+    const cv = await renderSlide();
+    saveUrl(cv.toDataURL("image/png"), "ihs-tarify-vse-" + (currentTheme() === "light" ? "svetlaya" : "temnaya") + "-1920x1080.png");
+  } catch (e) {
+    console.error(e);
+    alert("Не удалось сохранить PNG. Попробуйте ещё раз.");
+  } finally {
+    btn.disabled = false; label.textContent = old;
+  }
+});
+</script>
+</body>
+</html>
